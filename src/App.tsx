@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "next-themes";
 import { PlayerProvider } from "@/context/PlayerContext";
 import Index from "./pages/Index";
 import ZingChart from "./pages/ZingChart";
@@ -20,28 +21,30 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <PlayerProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/zingchart" element={<ZingChart />} />
-            <Route path="/library" element={<Library />} />
-            <Route path="/search" element={<Search />} />
-            <Route path="/playlist/:id" element={<PlaylistDetail />} />
-            <Route path="/radio" element={<Radio />} />
-            <Route path="/genres" element={<Genres />} />
-            <Route path="/genres/:id" element={<Genres />} />
-            <Route path="/top100" element={<Top100 />} />
-            <Route path="/new-music" element={<NewMusic />} />
-            <Route path="/mv" element={<MV />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </PlayerProvider>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <PlayerProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/zingchart" element={<ZingChart />} />
+              <Route path="/library" element={<Library />} />
+              <Route path="/search" element={<Search />} />
+              <Route path="/playlist/:id" element={<PlaylistDetail />} />
+              <Route path="/radio" element={<Radio />} />
+              <Route path="/genres" element={<Genres />} />
+              <Route path="/genres/:id" element={<Genres />} />
+              <Route path="/top100" element={<Top100 />} />
+              <Route path="/new-music" element={<NewMusic />} />
+              <Route path="/mv" element={<MV />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </PlayerProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 
