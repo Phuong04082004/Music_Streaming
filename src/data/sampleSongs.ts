@@ -1,177 +1,201 @@
 import { Song, Playlist } from '@/types/music';
 
-// Using royalty-free music samples
+// ============================================================================
+// HƯỚNG DẪN THÊM NHẠC
+// ============================================================================
+// 
+// BƯỚC 1: Tải file MP3 và đặt vào thư mục: public/music/
+// BƯỚC 2: Tải ảnh bìa và đặt vào thư mục: public/covers/ (tùy chọn)
+// BƯỚC 3: Cập nhật đường dẫn audioUrl bên dưới
+//
+// VÍ DỤ:
+//   audioUrl: '/music/tinh-yeu-mau-nang.mp3',
+//   cover: '/covers/tinh-yeu-mau-nang.jpg',
+//
+// LƯU Ý: 
+//   - Tên file không dấu, viết thường, dùng gạch ngang thay khoảng trắng
+//   - Đường dẫn bắt đầu bằng dấu / (ví dụ: /music/ten-file.mp3)
+// ============================================================================
+
 export const sampleSongs: Song[] = [
+  // ==================== BÀI 1: TÌNH YÊU MÀU NẮNG ====================
   {
     id: '1',
     title: 'Tình Yêu Màu Nắng',
     artist: 'Đoàn Thúy Trang ft. BigDaddy',
     album: 'Single',
-    cover: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-    duration: 237,
+    genre: 'V-Pop',
+    duration: 237, // Thời lượng (giây)
     plays: 15000000,
-    genre: 'V-Pop'
+    
+    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
+    audioUrl: '/music/tinh-yeu-mau-nang.mp3',
+    
+    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY (hoặc giữ nguyên ảnh mẫu)
+    cover: '/covers/tinh-yeu-mau-nang.jpg',
   },
+
+  // ==================== BÀI 2: NƠI NÀY CÓ ANH ====================
   {
     id: '2',
     title: 'Nơi Này Có Anh',
     artist: 'Sơn Tùng M-TP',
     album: 'Sky Tour',
-    cover: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    genre: 'V-Pop',
     duration: 284,
     plays: 280000000,
-    genre: 'V-Pop'
+    
+    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
+    audioUrl: '/music/noi-nay-co-anh.mp3',
+    
+    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
+    cover: '/covers/noi-nay-co-anh.jpg',
   },
+
+  // ==================== BÀI 3: CHẠY NGAY ĐI ====================
   {
     id: '3',
     title: 'Chạy Ngay Đi',
     artist: 'Sơn Tùng M-TP',
     album: 'Sky Tour',
-    cover: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    genre: 'V-Pop',
     duration: 256,
     plays: 320000000,
-    genre: 'V-Pop'
+    
+    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
+    audioUrl: '/music/chay-ngay-di.mp3',
+    
+    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
+    cover: '/covers/chay-ngay-di.jpg',
   },
+
+  // ==================== BÀI 4: CÓ CHẮC YÊU LÀ ĐÂY ====================
   {
     id: '4',
     title: 'Có Chắc Yêu Là Đây',
     artist: 'Sơn Tùng M-TP',
     album: 'Single',
-    cover: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+    genre: 'V-Pop',
     duration: 198,
     plays: 150000000,
-    genre: 'V-Pop'
+    
+    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
+    audioUrl: '/music/co-chac-yeu-la-day.mp3',
+    
+    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
+    cover: '/covers/co-chac-yeu-la-day.jpg',
   },
+
+  // ==================== BÀI 5: WAITING FOR YOU ====================
   {
     id: '5',
     title: 'Waiting For You',
     artist: 'MONO',
     album: '22',
-    cover: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+    genre: 'V-Pop',
     duration: 245,
     plays: 200000000,
-    genre: 'V-Pop'
+    
+    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
+    audioUrl: '/music/waiting-for-you.mp3',
+    
+    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
+    cover: '/covers/waiting-for-you.jpg',
   },
+
+  // ==================== BÀI 6: ĐỪNG LÀM TRÁI TIM ANH ĐAU ====================
   {
     id: '6',
     title: 'Đừng Làm Trái Tim Anh Đau',
     artist: 'Sơn Tùng M-TP',
     album: 'Single',
-    cover: 'https://images.unsplash.com/photo-1484755560615-a4c64e778a6c?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+    genre: 'V-Pop',
     duration: 267,
     plays: 95000000,
-    genre: 'V-Pop'
+    
+    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
+    audioUrl: '/music/dung-lam-trai-tim-anh-dau.mp3',
+    
+    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
+    cover: '/covers/dung-lam-trai-tim-anh-dau.jpg',
   },
+
+  // ==================== BÀI 7: CÔ GÁI M52 ====================
   {
     id: '7',
     title: 'Cô Gái M52',
     artist: 'HuyR ft. Tùng Viu',
     album: 'Single',
-    cover: 'https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+    genre: 'V-Pop',
     duration: 223,
     plays: 85000000,
-    genre: 'V-Pop'
+    
+    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
+    audioUrl: '/music/co-gai-m52.mp3',
+    
+    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
+    cover: '/covers/co-gai-m52.jpg',
   },
-  {
-    id: '8',
-    title: 'Em Của Ngày Hôm Qua',
-    artist: 'Sơn Tùng M-TP',
-    album: 'M-TP',
-    cover: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
-    duration: 289,
-    plays: 180000000,
-    genre: 'V-Pop'
-  },
-  {
-    id: '9',
-    title: 'Ánh Nắng Của Anh',
-    artist: 'Đức Phúc',
-    album: 'Single',
-    cover: 'https://images.unsplash.com/photo-1446057032654-9d8885db76c6?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
-    duration: 234,
-    plays: 120000000,
-    genre: 'V-Pop'
-  },
-  {
-    id: '10',
-    title: 'See Tình',
-    artist: 'Hoàng Thùy Linh',
-    album: 'Link',
-    cover: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
-    duration: 201,
-    plays: 500000000,
-    genre: 'V-Pop'
-  },
-  {
-    id: '11',
-    title: 'Lạc Trôi',
-    artist: 'Sơn Tùng M-TP',
-    album: 'Sky Tour',
-    cover: 'https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
-    duration: 276,
-    plays: 400000000,
-    genre: 'V-Pop'
-  },
-  {
-    id: '12',
-    title: 'Muộn Rồi Mà Sao Còn',
-    artist: 'Sơn Tùng M-TP',
-    album: 'Single',
-    cover: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&h=300&fit=crop',
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
-    duration: 298,
-    plays: 350000000,
-    genre: 'V-Pop'
-  },
+
+  // ============================================================================
+  // THÊM BÀI HÁT MỚI TẠI ĐÂY
+  // ============================================================================
+  // Copy mẫu bên dưới và điền thông tin:
+  //
+  // {
+  //   id: '8',                                    // ID duy nhất
+  //   title: 'Tên Bài Hát',                       // Tên bài hát
+  //   artist: 'Tên Ca Sĩ',                        // Tên ca sĩ
+  //   album: 'Tên Album',                         // Tên album (hoặc 'Single')
+  //   genre: 'V-Pop',                             // Thể loại
+  //   duration: 240,                              // Thời lượng (giây)
+  //   plays: 1000000,                             // Lượt nghe
+  //   audioUrl: '/music/ten-bai-hat.mp3',         // Đường dẫn file MP3
+  //   cover: '/covers/ten-bai-hat.jpg',           // Đường dẫn ảnh bìa
+  // },
+  // ============================================================================
 ];
 
+// ============================================================================
+// PLAYLIST - Tự động tạo từ danh sách bài hát
+// ============================================================================
 export const featuredPlaylists: Playlist[] = [
   {
     id: 'pl1',
     name: 'V-Pop Hot',
     description: 'Những bài hát V-Pop đang hot nhất',
-    cover: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
-    songs: sampleSongs.slice(0, 6),
+    cover: '/covers/tinh-yeu-mau-nang.jpg',
+    songs: sampleSongs.slice(0, 5),
   },
   {
     id: 'pl2',
     name: 'Nhạc Trẻ Hay Nhất',
     description: 'Tuyển tập nhạc trẻ hay nhất mọi thời đại',
-    cover: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=300&h=300&fit=crop',
-    songs: sampleSongs.slice(2, 8),
+    cover: '/covers/noi-nay-co-anh.jpg',
+    songs: sampleSongs.slice(1, 6),
   },
   {
     id: 'pl3',
-    name: 'Top 100 V-Pop',
-    description: '100 bài hát V-Pop được nghe nhiều nhất',
-    cover: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&h=300&fit=crop',
-    songs: sampleSongs.slice(4, 10),
+    name: 'Top V-Pop',
+    description: 'Bài hát V-Pop được nghe nhiều nhất',
+    cover: '/covers/chay-ngay-di.jpg',
+    songs: sampleSongs.slice(2, 7),
   },
   {
     id: 'pl4',
     name: 'Chill Nhạc Việt',
     description: 'Nhạc Việt nhẹ nhàng thư giãn',
-    cover: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
-    songs: sampleSongs.slice(1, 7),
+    cover: '/covers/waiting-for-you.jpg',
+    songs: sampleSongs.slice(0, 4),
   },
   {
     id: 'pl5',
-    name: 'Acoustic Việt Nam',
-    description: 'Những bản acoustic cover hay nhất',
-    cover: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
-    songs: sampleSongs.slice(3, 9),
+    name: 'Sơn Tùng M-TP Collection',
+    description: 'Tuyển tập các bài hit của Sơn Tùng M-TP',
+    cover: '/covers/co-chac-yeu-la-day.jpg',
+    songs: sampleSongs.filter(song => song.artist.includes('Sơn Tùng')),
   },
 ];
 
+// Sắp xếp theo lượt nghe
 export const zingChartSongs = [...sampleSongs].sort((a, b) => (b.plays || 0) - (a.plays || 0));
