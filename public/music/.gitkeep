@@ -1,0 +1,13 @@
+# Thư mục chứa file nhạc MP3
+# ============================
+# 
+# Hướng dẫn thêm nhạc:
+# 1. Tải file MP3 về máy
+# 2. Đổi tên file theo format: ten-bai-hat.mp3 (không dấu, viết thường, dùng gạch ngang)
+# 3. Copy file vào thư mục này (public/music/)
+# 4. Cập nhật đường dẫn trong file src/data/sampleSongs.ts
+#
+# Ví dụ tên file:
+# - tinh-yeu-mau-nang.mp3
+# - noi-nay-co-anh.mp3
+# - chay-ngay-di.mp3

@@ -1,0 +1,12 @@
+# Thư mục chứa ảnh bìa bài hát
+# =============================
+# 
+# Hướng dẫn thêm ảnh bìa:
+# 1. Tải ảnh bìa bài hát (khuyến nghị: 300x300px hoặc hình vuông)
+# 2. Đổi tên file theo format: ten-bai-hat.jpg (hoặc .png)
+# 3. Copy file vào thư mục này (public/covers/)
+# 4. Cập nhật đường dẫn trong file src/data/sampleSongs.ts
+#
+# Ví dụ tên file:
+# - tinh-yeu-mau-nang.jpg
+# - noi-nay-co-anh.jpg
