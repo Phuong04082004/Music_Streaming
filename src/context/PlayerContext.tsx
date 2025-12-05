@@ -10,6 +10,7 @@ interface PlayerContextType {
   queue: Song[];
   shuffle: boolean;
   repeat: 'none' | 'one' | 'all';
+  isMinimized: boolean;
   
   playSong: (song: Song) => void;
   playQueue: (songs: Song[], startIndex?: number) => void;
@@ -21,6 +22,8 @@ interface PlayerContextType {
   toggleShuffle: () => void;
   toggleRepeat: () => void;
   addToQueue: (song: Song) => void;
+  closePlayer: () => void;
+  toggleMinimize: () => void;
 }
 
 const PlayerContext = createContext<PlayerContextType | null>(null);
@@ -44,6 +47,7 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [currentIndex, setCurrentIndex] = useState(0);
   const [shuffle, setShuffle] = useState(false);
   const [repeat, setRepeat] = useState<'none' | 'one' | 'all'>('none');
+  const [isMinimized, setIsMinimized] = useState(false);
 
   useEffect(() => {
     if (!audioRef.current) {
@@ -174,6 +178,22 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setQueue(prev => [...prev, song]);
   }, []);
 
+  const closePlayer = useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = '';
+    }
+    setCurrentSong(null);
+    setIsPlaying(false);
+    setCurrentTime(0);
+    setDuration(0);
+    setIsMinimized(false);
+  }, []);
+
+  const toggleMinimize = useCallback(() => {
+    setIsMinimized(prev => !prev);
+  }, []);
+
   return (
     <PlayerContext.Provider
       value={{
@@ -185,6 +205,7 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         queue,
         shuffle,
         repeat,
+        isMinimized,
         playSong,
         playQueue,
         togglePlay,
@@ -195,6 +216,8 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         toggleShuffle,
         toggleRepeat,
         addToQueue,
+        closePlayer,
+        toggleMinimize,
       }}
     >
       {children}

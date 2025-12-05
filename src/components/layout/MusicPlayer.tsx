@@ -13,6 +13,9 @@ import {
   MoreHorizontal,
   Mic2,
   ListMusic,
+  ChevronUp,
+  ChevronDown,
+  X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -35,6 +38,7 @@ const MusicPlayer: React.FC = () => {
     duration,
     shuffle,
     repeat,
+    isMinimized,
     togglePlay,
     nextSong,
     prevSong,
@@ -42,6 +46,8 @@ const MusicPlayer: React.FC = () => {
     setVolume,
     toggleShuffle,
     toggleRepeat,
+    closePlayer,
+    toggleMinimize,
   } = usePlayer();
 
   const [isMuted, setIsMuted] = React.useState(false);
@@ -58,9 +64,39 @@ const MusicPlayer: React.FC = () => {
   };
 
   if (!currentSong) {
+    return null;
+  }
+
+  // Minimized view
+  if (isMinimized) {
     return (
-      <div className="fixed bottom-0 left-0 right-0 h-[90px] bg-player-bg border-t border-border flex items-center justify-center">
-        <p className="text-muted-foreground">Chọn một bài hát để phát</p>
+      <div className="fixed bottom-4 right-4 bg-card border border-border rounded-xl shadow-lg p-3 flex items-center gap-3 z-50">
+        <img
+          src={currentSong.cover}
+          alt={currentSong.title}
+          className="w-12 h-12 rounded-lg object-cover"
+        />
+        <div className="min-w-0 max-w-[120px]">
+          <p className="text-sm font-medium truncate">{currentSong.title}</p>
+          <p className="text-xs text-muted-foreground truncate">{currentSong.artist}</p>
+        </div>
+        <Button
+          size="icon"
+          className="w-8 h-8 rounded-full gradient-bg"
+          onClick={togglePlay}
+        >
+          {isPlaying ? (
+            <Pause className="w-4 h-4 text-primary-foreground" />
+          ) : (
+            <Play className="w-4 h-4 text-primary-foreground ml-0.5" />
+          )}
+        </Button>
+        <Button variant="ghost" size="icon" className="w-8 h-8" onClick={toggleMinimize}>
+          <ChevronUp className="w-4 h-4" />
+        </Button>
+        <Button variant="ghost" size="icon" className="w-8 h-8" onClick={closePlayer}>
+          <X className="w-4 h-4" />
+        </Button>
       </div>
     );
   }
@@ -173,6 +209,12 @@ const MusicPlayer: React.FC = () => {
             className="w-24"
           />
         </div>
+        <Button variant="ghost" size="icon" className="w-8 h-8" onClick={toggleMinimize}>
+          <ChevronDown className="w-4 h-4" />
+        </Button>
+        <Button variant="ghost" size="icon" className="w-8 h-8 hover:text-destructive" onClick={closePlayer}>
+          <X className="w-4 h-4" />
+        </Button>
       </div>
     </div>
   );
