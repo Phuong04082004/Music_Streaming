@@ -80,14 +80,6 @@ const Sidebar: React.FC = () => {
           </NavLink>
         ))}
       </nav>
-
-      {/* VIP Banner */}
-      <div className="mx-4 mb-4 p-4 rounded-xl gradient-bg">
-        <p className="text-sm font-medium text-primary-foreground mb-2">
-          Nghe nhạc không quảng cáo cùng
-        </p>
-        <span className="text-lg font-bold text-primary-foreground">Zing MP3 VIP</span>
-      </div>
     </aside>
   );
 };
