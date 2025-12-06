@@ -1,73 +1,113 @@
-# Welcome to your Lovable project
+# Zing MP3 Clone - Music Streaming App
 
-## Project info
+Ứng dụng phát nhạc trực tuyến clone giao diện Zing MP3.
 
-**URL**: https://lovable.dev/projects/3d687780-e1ad-4baa-a6e2-c8669d18aad4
+## 📁 Cấu trúc thư mục
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/3d687780-e1ad-4baa-a6e2-c8669d18aad4) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```
+project-root/
+├── public/                     # Tài nguyên tĩnh (ảnh, nhạc)
+│   ├── music/                  # ← THÊM FILE MP3 VÀO ĐÂY
+│   ├── covers/                 # ← THÊM ẢNH BÌA VÀO ĐÂY
+│   ├── favicon.ico
+│   └── robots.txt
+├── src/                        # Mã nguồn chính
+│   ├── components/             # Components React
+│   ├── context/                # React Context (PlayerContext)
+│   ├── data/                   
+│   │   └── sampleSongs.ts      # ← CẬP NHẬT ĐƯỜNG DẪN NHẠC TẠI ĐÂY
+│   ├── hooks/                  # Custom hooks
+│   ├── lib/                    # Utilities
+│   ├── pages/                  # Trang
+│   ├── types/                  # TypeScript types
+│   ├── App.tsx                 # Root component
+│   ├── index.css               # Global styles
+│   └── main.tsx                # Entry point
+├── index.html
+├── package.json
+├── tailwind.config.ts
+├── vite.config.ts
+└── README.md
 ```
 
-**Edit a file directly in GitHub**
+## 🎵 Hướng dẫn thêm nhạc
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Bước 1: Tải nhạc về máy
+Tải file MP3 từ nguồn hợp pháp về máy của bạn.
 
-**Use GitHub Codespaces**
+### Bước 2: Đặt file vào thư mục đúng vị trí
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+public/
+├── music/          # Đặt file .mp3 vào đây
+│   ├── tinh-yeu-mau-nang.mp3
+│   ├── noi-nay-co-anh.mp3
+│   └── ...
+└── covers/         # Đặt ảnh bìa vào đây
+    ├── tinh-yeu-mau-nang.jpg
+    ├── noi-nay-co-anh.jpg
+    └── ...
+```
 
-## What technologies are used for this project?
+**Quy tắc đặt tên file:**
+- Dùng chữ thường, không dấu
+- Thay dấu cách bằng dấu gạch ngang `-`
+- Ví dụ: "Tình Yêu Màu Nắng" → `tinh-yeu-mau-nang.mp3`
 
-This project is built with:
+### Bước 3: Cập nhật file `src/data/sampleSongs.ts`
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Mở file và đảm bảo đường dẫn đúng:
 
-## How can I deploy this project?
+```typescript
+{
+  id: '1',
+  title: 'Tình Yêu Màu Nắng',
+  artist: 'Đoàn Thúy Trang ft. BigDaddy',
+  audioUrl: '/music/tinh-yeu-mau-nang.mp3',  // ← Đường dẫn MP3
+  cover: '/covers/tinh-yeu-mau-nang.jpg',     // ← Đường dẫn ảnh bìa
+  duration: 240,
+}
+```
 
-Simply open [Lovable](https://lovable.dev/projects/3d687780-e1ad-4baa-a6e2-c8669d18aad4) and click on Share -> Publish.
+## 🖼️ Lưu ý về ảnh bìa
 
-## Can I connect a custom domain to my Lovable project?
+- **Kích thước khuyến nghị:** 300x300 px (hình vuông)
+- **Format:** JPG hoặc PNG
+- **Tự động resize:** Ảnh sẽ tự động được crop và fit vào khung vuông
+- **Không lo ảnh xấu:** Dù ảnh to hay nhỏ, hệ thống sẽ tự điều chỉnh
 
-Yes, you can!
+## 🚀 Chạy dự án
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```bash
+# Cài đặt dependencies
+npm install
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+# Chạy development server
+npm run dev
+
+# Build production
+npm run build
+```
+
+## 📝 Danh sách bài hát đã cấu hình sẵn
+
+| # | Tên bài hát | File MP3 | File ảnh bìa |
+|---|-------------|----------|--------------|
+| 1 | Tình Yêu Màu Nắng | `tinh-yeu-mau-nang.mp3` | `tinh-yeu-mau-nang.jpg` |
+| 2 | Nơi Này Có Anh | `noi-nay-co-anh.mp3` | `noi-nay-co-anh.jpg` |
+| 3 | Chạy Ngay Đi | `chay-ngay-di.mp3` | `chay-ngay-di.jpg` |
+| 4 | Có Chắc Yêu Là Đây | `co-chac-yeu-la-day.mp3` | `co-chac-yeu-la-day.jpg` |
+| 5 | Waiting For You | `waiting-for-you.mp3` | `waiting-for-you.jpg` |
+| 6 | Đừng Làm Trái Tim Anh Đau | `dung-lam-trai-tim-anh-dau.mp3` | `dung-lam-trai-tim-anh-dau.jpg` |
+| 7 | Cô Gái M52 | `co-gai-m52.mp3` | `co-gai-m52.jpg` |
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React 18, TypeScript, Vite
+- **Styling:** Tailwind CSS, shadcn/ui
+- **State:** React Context
+- **Routing:** React Router DOM
+
+## 📄 License
+
+Dự án này chỉ dùng cho mục đích học tập.
