@@ -23,7 +23,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { usePlayer } from '@/context/PlayerContext';
 import { cn } from '@/lib/utils';
-import { useToast } from '@/hooks/use-toast';
+import KaraokeView from '@/components/music/KaraokeView';
 
 const formatTime = (seconds: number): string => {
   if (isNaN(seconds)) return '00:00';
@@ -55,17 +55,10 @@ const MusicPlayer: React.FC = () => {
     playSong,
   } = usePlayer();
 
-  const { toast } = useToast();
   const [isMuted, setIsMuted] = useState(false);
   const [prevVolume, setPrevVolume] = useState(volume);
   const [showQueue, setShowQueue] = useState(false);
-
-  const handleKaraoke = () => {
-    toast({
-      title: "Chức năng Karaoke",
-      description: "Lời bài hát chưa có sẵn cho bài này.",
-    });
-  };
+  const [showKaraoke, setShowKaraoke] = useState(false);
 
   const handleMute = () => {
     if (isMuted) {
@@ -116,6 +109,8 @@ const MusicPlayer: React.FC = () => {
   }
 
   return (
+    <>
+    <KaraokeView isOpen={showKaraoke} onClose={() => setShowKaraoke(false)} />
     <div className="fixed bottom-0 left-0 right-0 h-[90px] bg-player-bg border-t border-border px-4 flex items-center z-50">
       {/* Song Info */}
       <div className="flex items-center gap-3 w-[300px]">
@@ -201,7 +196,7 @@ const MusicPlayer: React.FC = () => {
 
       {/* Volume & Extra Controls */}
       <div className="flex items-center gap-3 w-[300px] justify-end">
-        <Button variant="ghost" size="icon" className="w-8 h-8" onClick={handleKaraoke}>
+        <Button variant="ghost" size="icon" className={cn("w-8 h-8", showKaraoke && "text-primary")} onClick={() => setShowKaraoke(true)}>
           <Mic2 className="w-4 h-4" />
         </Button>
         <Sheet open={showQueue} onOpenChange={setShowQueue}>
@@ -282,6 +277,7 @@ const MusicPlayer: React.FC = () => {
         </Button>
       </div>
     </div>
+    </>
   );
 };
 
