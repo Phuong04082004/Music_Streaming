@@ -22,7 +22,7 @@ export const sampleSongs: Song[] = [
   {
     id: '1',
     title: 'Tình Yêu Màu Nắng',
-    artist: 'Đoàn Thúy Trang ft. BigDaddy',
+    artist: 'Trúc Nhân x Min',
     album: 'Single',
     genre: 'V-Pop',
     duration: 237, // Thời lượng (giây)

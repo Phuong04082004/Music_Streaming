@@ -62,7 +62,7 @@ Mở file và đảm bảo đường dẫn đúng:
 {
   id: '1',
   title: 'Tình Yêu Màu Nắng',
-  artist: 'Đoàn Thúy Trang ft. BigDaddy',
+  artist: 'Trúc Nhân x Min',
   audioUrl: '/music/tinh-yeu-mau-nang.mp3',  // ← Đường dẫn MP3
   cover: '/covers/tinh-yeu-mau-nang.jpg',     // ← Đường dẫn ảnh bìa
   duration: 240,
