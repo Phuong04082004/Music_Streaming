@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  X,
   Maximize2,
   Minimize2,
   Settings,
@@ -12,13 +11,14 @@ import {
   Shuffle,
   Repeat,
   Repeat1,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { usePlayer } from '@/context/PlayerContext';
-import { getLyrics, LyricLine } from '@/data/lyrics';
+import { useLyrics } from '@/hooks/useLyrics';
 import { cn } from '@/lib/utils';
 
 interface KaraokeViewProps {
@@ -54,10 +54,8 @@ const KaraokeView: React.FC<KaraokeViewProps> = ({ isOpen, onClose }) => {
   const [activeTab, setActiveTab] = useState<string>('lyrics');
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const lyrics = useMemo(() => {
-    if (!currentSong) return [];
-    return getLyrics(currentSong.id);
-  }, [currentSong?.id]);
+  // Sử dụng hook mới để fetch lyrics từ file .lrc
+  const { lyrics, isLoading, error } = useLyrics(currentSong?.id);
 
   // Find current lyric index based on time
   const currentLyricIndex = useMemo(() => {
@@ -144,8 +142,14 @@ const KaraokeView: React.FC<KaraokeViewProps> = ({ isOpen, onClose }) => {
           {activeTab === 'lyrics' && (
             <ScrollArea className="h-[400px]">
               <div className="space-y-4 pr-6">
-                {lyrics.length === 0 ? (
-                  <p className="text-white/50 text-xl text-center">Chưa có lời cho bài hát này</p>
+                {isLoading ? (
+                  <div className="flex items-center justify-center py-8">
+                    <Loader2 className="w-8 h-8 text-primary animate-spin" />
+                  </div>
+                ) : lyrics.length === 0 ? (
+                  <p className="text-white/50 text-xl text-center">
+                    {error || 'Chưa có lời cho bài hát này'}
+                  </p>
                 ) : (
                   lyrics.map((line, index) => (
                     <p
@@ -170,8 +174,10 @@ const KaraokeView: React.FC<KaraokeViewProps> = ({ isOpen, onClose }) => {
 
           {activeTab === 'karaoke' && (
             <div className="flex flex-col items-center justify-center h-[400px] space-y-8">
-              {lyrics.length === 0 ? (
-                <p className="text-white/50 text-xl">Chưa có lời cho bài hát này</p>
+              {isLoading ? (
+                <Loader2 className="w-8 h-8 text-primary animate-spin" />
+              ) : lyrics.length === 0 ? (
+                <p className="text-white/50 text-xl">{error || 'Chưa có lời cho bài hát này'}</p>
               ) : (
                 <>
                   {/* Previous line */}
