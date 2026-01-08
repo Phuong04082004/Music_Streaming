@@ -6,9 +6,10 @@
 
 ```
 project-root/
-├── public/                     # Tài nguyên tĩnh (ảnh, nhạc)
+├── public/                     # Tài nguyên tĩnh (ảnh, nhạc, lyrics)
 │   ├── music/                  # ← THÊM FILE MP3 VÀO ĐÂY
 │   ├── covers/                 # ← THÊM ẢNH BÌA VÀO ĐÂY
+│   ├── lyrics/                 # ← THÊM FILE LỜI BÀI HÁT (.lrc) VÀO ĐÂY
 │   ├── favicon.ico
 │   └── robots.txt
 ├── src/                        # Mã nguồn chính
@@ -100,6 +101,91 @@ npm run build
 | 5 | Waiting For You | `waiting-for-you.mp3` | `waiting-for-you.jpg` |
 | 6 | Đừng Làm Trái Tim Anh Đau | `dung-lam-trai-tim-anh-dau.mp3` | `dung-lam-trai-tim-anh-dau.jpg` |
 | 7 | Cô Gái M52 | `co-gai-m52.mp3` | `co-gai-m52.jpg` |
+
+---
+
+## 🎤 Hướng dẫn thêm Lyrics (Lời bài hát)
+
+### Định dạng file .lrc
+
+File `.lrc` là định dạng chuẩn quốc tế cho lời bài hát có đồng bộ thời gian. Cấu trúc:
+
+```lrc
+[ti:Tên bài hát]
+[ar:Ca sĩ]
+[al:Album]
+
+[00:00.00]♪ Nhạc dạo ♪
+[00:15.50]Câu hát đầu tiên
+[00:20.30]Câu hát thứ hai
+[00:25.00]...
+```
+
+**Giải thích format thời gian:** `[phút:giây.mili giây]`
+- `[00:15.50]` = 15.5 giây
+- `[01:30.00]` = 1 phút 30 giây
+
+### Bước 1: Tìm lời bài hát
+
+**Nguồn tìm lời:**
+- [Nhạc Của Tui](https://www.nhaccuatui.com) - có sẵn file .lrc
+- [ZingMP3](https://zingmp3.vn) - xem lời và tự sync
+- [Genius](https://genius.com) - lời tiếng Anh
+- [Musixmatch](https://www.musixmatch.com) - nhiều ngôn ngữ
+
+### Bước 2: Tạo file .lrc với AI
+
+**Cách dùng ChatGPT/Claude để tạo file .lrc:**
+
+Gửi prompt sau cho AI:
+
+```
+Tôi có lời bài hát sau. Hãy giúp tôi tạo file .lrc với timestamp.
+Bài hát dài khoảng [X phút Y giây].
+
+Lời bài hát:
+---
+[Dán lời bài hát vào đây]
+---
+
+Yêu cầu:
+1. Ước lượng thời gian cho mỗi câu dựa trên tổng thời lượng bài hát
+2. Phần intro/nhạc dạo đánh dấu bằng ♪
+3. Format output là file .lrc chuẩn
+4. Đừng thêm bất kỳ giải thích nào, chỉ output nội dung file .lrc
+```
+
+**Mẹo để sync chính xác hơn:**
+1. Mở bài hát và ghi lại thời gian bắt đầu của mỗi đoạn (verse, chorus, bridge)
+2. Cung cấp thông tin đó cho AI để có timestamp chính xác hơn
+
+### Bước 3: Tinh chỉnh thủ công
+
+1. **Nghe bài hát** và bấm pause tại mỗi câu
+2. **Ghi lại thời gian** hiển thị trên player
+3. **Sửa lại timestamp** trong file .lrc cho khớp
+
+### Bước 4: Lưu file
+
+Đặt file vào `public/lyrics/` với tên = ID bài hát:
+
+```
+public/lyrics/
+├── 1.lrc    # Tình Yêu Màu Nắng (id: 1)
+├── 2.lrc    # Nơi Này Có Anh (id: 2)
+├── 3.lrc    # Chạy Ngay Đi (id: 3)
+└── ...
+```
+
+**Lưu ý:** Tên file phải trùng với `id` trong `sampleSongs.ts`
+
+### Tool hỗ trợ tạo .lrc
+
+- **[lrcgenerator.com](https://lrcgenerator.com)** - Tạo .lrc online, có chức năng sync theo nhạc
+- **[megalobiz.com/lrc](https://www.megalobiz.com/lrc/maker)** - Editor .lrc với preview
+- **[Subtitle Edit](https://www.nikse.dk/subtitleedit)** - Phần mềm desktop, chuyên nghiệp
+
+---
 
 ## 🛠️ Tech Stack
 
