@@ -92,15 +92,15 @@ npm run build
 
 ## 📝 Danh sách bài hát đã cấu hình sẵn
 
-| # | Tên bài hát | File MP3 | File ảnh bìa |
-|---|-------------|----------|--------------|
-| 1 | Tình Yêu Màu Nắng | `tinh-yeu-mau-nang.mp3` | `tinh-yeu-mau-nang.jpg` |
-| 2 | Nơi Này Có Anh | `noi-nay-co-anh.mp3` | `noi-nay-co-anh.jpg` |
-| 3 | Chạy Ngay Đi | `chay-ngay-di.mp3` | `chay-ngay-di.jpg` |
-| 4 | Có Chắc Yêu Là Đây | `co-chac-yeu-la-day.mp3` | `co-chac-yeu-la-day.jpg` |
-| 5 | Waiting For You | `waiting-for-you.mp3` | `waiting-for-you.jpg` |
-| 6 | Đừng Làm Trái Tim Anh Đau | `dung-lam-trai-tim-anh-dau.mp3` | `dung-lam-trai-tim-anh-dau.jpg` |
-| 7 | Cô Gái M52 | `co-gai-m52.mp3` | `co-gai-m52.jpg` |
+| # | Tên bài hát | File MP3 | File ảnh bìa | File lyrics |
+|---|-------------|----------|--------------|-------------|
+| 1 | Tình Yêu Màu Nắng | `tinh-yeu-mau-nang.mp3` | `tinh-yeu-mau-nang.jpg` | `tinh-yeu-mau-nang-truc-nhan.lrc` |
+| 2 | Nơi Này Có Anh | `noi-nay-co-anh.mp3` | `noi-nay-co-anh.jpg` | `noi-nay-co-anh-son-tung.lrc` |
+| 3 | Chạy Ngay Đi | `chay-ngay-di.mp3` | `chay-ngay-di.jpg` | `chay-ngay-di-son-tung.lrc` |
+| 4 | Có Chắc Yêu Là Đây | `co-chac-yeu-la-day.mp3` | `co-chac-yeu-la-day.jpg` | `co-chac-yeu-la-day-son-tung.lrc` |
+| 5 | Waiting For You | `waiting-for-you.mp3` | `waiting-for-you.jpg` | `waiting-for-you-mono.lrc` |
+| 6 | Đừng Làm Trái Tim Anh Đau | `dung-lam-trai-tim-anh-dau.mp3` | `dung-lam-trai-tim-anh-dau.jpg` | `dung-lam-trai-tim-anh-dau-son-tung.lrc` |
+| 7 | Cô Gái M52 | `co-gai-m52.mp3` | `co-gai-m52.jpg` | `co-gai-m52-huyr.lrc` |
 
 ---
 
@@ -125,6 +125,20 @@ File `.lrc` là định dạng chuẩn quốc tế cho lời bài hát có đồ
 - `[00:15.50]` = 15.5 giây
 - `[01:30.00]` = 1 phút 30 giây
 
+### Quy tắc đặt tên file lyrics
+
+**Format:** `ten-bai-hat-ten-ca-si.lrc`
+
+Ví dụ:
+- "Tình Yêu Màu Nắng" - Trúc Nhân → `tinh-yeu-mau-nang-truc-nhan.lrc`
+- "Nơi Này Có Anh" - Sơn Tùng → `noi-nay-co-anh-son-tung.lrc`
+- "Chạy Ngay Đi (Remix)" - Sơn Tùng → `chay-ngay-di-remix-son-tung.lrc`
+
+**Lợi ích:**
+- Không bao giờ trùng tên (mỗi nghệ sĩ có 1 version chính thức)
+- Dễ tìm kiếm theo cả tên bài và nghệ sĩ
+- Nếu có remix/cover → thêm suffix: `-remix`, `-cover`, `-acoustic`
+
 ### Bước 1: Tìm lời bài hát
 
 **Nguồn tìm lời:**
@@ -135,7 +149,7 @@ File `.lrc` là định dạng chuẩn quốc tế cho lời bài hát có đồ
 
 ### Bước 2: Tạo file .lrc với AI
 
-**Cách dùng ChatGPT/Claude để tạo file .lrc:**
+**Cách dùng ChatGPT/Gemini/Claude để tạo file .lrc:**
 
 Gửi prompt sau cho AI:
 
@@ -165,19 +179,29 @@ Yêu cầu:
 2. **Ghi lại thời gian** hiển thị trên player
 3. **Sửa lại timestamp** trong file .lrc cho khớp
 
-### Bước 4: Lưu file
+### Bước 4: Lưu file và cập nhật sampleSongs.ts
 
-Đặt file vào `public/lyrics/` với tên = ID bài hát:
-
+1. **Đặt file vào** `public/lyrics/`:
 ```
 public/lyrics/
-├── 1.lrc    # Tình Yêu Màu Nắng (id: 1)
-├── 2.lrc    # Nơi Này Có Anh (id: 2)
-├── 3.lrc    # Chạy Ngay Đi (id: 3)
+├── tinh-yeu-mau-nang-truc-nhan.lrc
+├── noi-nay-co-anh-son-tung.lrc
+├── chay-ngay-di-son-tung.lrc
 └── ...
 ```
 
-**Lưu ý:** Tên file phải trùng với `id` trong `sampleSongs.ts`
+2. **Cập nhật `lyricsSlug`** trong `src/data/sampleSongs.ts`:
+```typescript
+{
+  id: '8',
+  title: 'Tên Bài Hát Mới',
+  artist: 'Ca Sĩ',
+  audioUrl: '/music/ten-bai-hat.mp3',
+  cover: '/covers/ten-bai-hat.jpg',
+  lyricsSlug: 'ten-bai-hat-ten-ca-si',  // ← Khớp với tên file .lrc (không có .lrc)
+  duration: 240,
+}
+```
 
 ### Tool hỗ trợ tạo .lrc
 

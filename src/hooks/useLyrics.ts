@@ -10,15 +10,16 @@ interface UseLyricsResult {
 
 /**
  * Hook để fetch và quản lý lyrics cho một bài hát
+ * @param lyricsSlug - Slug của file lyrics (ví dụ: tinh-yeu-mau-nang-truc-nhan)
  */
-export const useLyrics = (songId: string | undefined): UseLyricsResult => {
+export const useLyrics = (lyricsSlug: string | undefined): UseLyricsResult => {
   const [lyrics, setLyrics] = useState<LyricLine[]>([]);
   const [metadata, setMetadata] = useState<ParsedLrc['metadata'] | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!songId) {
+    if (!lyricsSlug) {
       setLyrics([]);
       setMetadata(null);
       return;
@@ -28,7 +29,7 @@ export const useLyrics = (songId: string | undefined): UseLyricsResult => {
       setIsLoading(true);
       setError(null);
 
-      const result = await fetchLyrics(songId);
+      const result = await fetchLyrics(lyricsSlug);
       
       if (result) {
         setLyrics(result.lines);
@@ -43,7 +44,7 @@ export const useLyrics = (songId: string | undefined): UseLyricsResult => {
     };
 
     loadLyrics();
-  }, [songId]);
+  }, [lyricsSlug]);
 
   return { lyrics, metadata, isLoading, error };
 };
