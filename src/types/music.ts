@@ -9,6 +9,7 @@ export interface Song {
   releaseDate?: string;
   genre?: string;
   plays?: number;
+  lyricsSlug?: string; // Slug cho file lyrics: ten-bai-hat-ten-ca-si
 }
 
 export interface Playlist {

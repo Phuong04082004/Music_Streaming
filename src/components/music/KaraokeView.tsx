@@ -54,8 +54,8 @@ const KaraokeView: React.FC<KaraokeViewProps> = ({ isOpen, onClose }) => {
   const [activeTab, setActiveTab] = useState<string>('lyrics');
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Sử dụng hook mới để fetch lyrics từ file .lrc
-  const { lyrics, isLoading, error } = useLyrics(currentSong?.id);
+  // Sử dụng hook mới để fetch lyrics từ file .lrc theo slug
+  const { lyrics, isLoading, error } = useLyrics(currentSong?.lyricsSlug);
 
   // Find current lyric index based on time
   const currentLyricIndex = useMemo(() => {

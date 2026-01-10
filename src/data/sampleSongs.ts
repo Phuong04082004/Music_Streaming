@@ -6,15 +6,17 @@ import { Song, Playlist } from '@/types/music';
 // 
 // BƯỚC 1: Tải file MP3 và đặt vào thư mục: public/music/
 // BƯỚC 2: Tải ảnh bìa và đặt vào thư mục: public/covers/ (tùy chọn)
-// BƯỚC 3: Cập nhật đường dẫn audioUrl bên dưới
+// BƯỚC 3: Tạo file .lrc và đặt vào thư mục: public/lyrics/ (tùy chọn)
+// BƯỚC 4: Thêm bài hát vào mảng bên dưới với lyricsSlug khớp tên file .lrc
 //
 // VÍ DỤ:
 //   audioUrl: '/music/tinh-yeu-mau-nang.mp3',
 //   cover: '/covers/tinh-yeu-mau-nang.jpg',
+//   lyricsSlug: 'tinh-yeu-mau-nang-truc-nhan',  // -> public/lyrics/tinh-yeu-mau-nang-truc-nhan.lrc
 //
 // LƯU Ý: 
 //   - Tên file không dấu, viết thường, dùng gạch ngang thay khoảng trắng
-//   - Đường dẫn bắt đầu bằng dấu / (ví dụ: /music/ten-file.mp3)
+//   - lyricsSlug theo format: ten-bai-hat-ten-ca-si (để tránh trùng tên)
 // ============================================================================
 
 export const sampleSongs: Song[] = [
@@ -25,14 +27,12 @@ export const sampleSongs: Song[] = [
     artist: 'Trúc Nhân x Min',
     album: 'Single',
     genre: 'V-Pop',
-    duration: 237, // Thời lượng (giây)
+    duration: 237,
     plays: 15000000,
-    
-    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
     audioUrl: '/music/tinh-yeu-mau-nang.mp3',
-    
-    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY (hoặc giữ nguyên ảnh mẫu)
     cover: '/covers/tinh-yeu-mau-nang.jpg',
+    // 👇 SLUG CHO FILE LYRICS (public/lyrics/tinh-yeu-mau-nang-truc-nhan.lrc)
+    lyricsSlug: 'tinh-yeu-mau-nang-truc-nhan',
   },
 
   // ==================== BÀI 2: NƠI NÀY CÓ ANH ====================
@@ -44,12 +44,9 @@ export const sampleSongs: Song[] = [
     genre: 'V-Pop',
     duration: 284,
     plays: 280000000,
-    
-    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
     audioUrl: '/music/noi-nay-co-anh.mp3',
-    
-    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
     cover: '/covers/noi-nay-co-anh.jpg',
+    lyricsSlug: 'noi-nay-co-anh-son-tung',
   },
 
   // ==================== BÀI 3: CHẠY NGAY ĐI ====================
@@ -61,12 +58,9 @@ export const sampleSongs: Song[] = [
     genre: 'V-Pop',
     duration: 256,
     plays: 320000000,
-    
-    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
     audioUrl: '/music/chay-ngay-di.mp3',
-    
-    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
     cover: '/covers/chay-ngay-di.jpg',
+    lyricsSlug: 'chay-ngay-di-son-tung',
   },
 
   // ==================== BÀI 4: CÓ CHẮC YÊU LÀ ĐÂY ====================
@@ -78,12 +72,9 @@ export const sampleSongs: Song[] = [
     genre: 'V-Pop',
     duration: 198,
     plays: 150000000,
-    
-    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
     audioUrl: '/music/co-chac-yeu-la-day.mp3',
-    
-    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
     cover: '/covers/co-chac-yeu-la-day.jpg',
+    lyricsSlug: 'co-chac-yeu-la-day-son-tung',
   },
 
   // ==================== BÀI 5: WAITING FOR YOU ====================
@@ -95,12 +86,9 @@ export const sampleSongs: Song[] = [
     genre: 'V-Pop',
     duration: 245,
     plays: 200000000,
-    
-    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
     audioUrl: '/music/waiting-for-you.mp3',
-    
-    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
     cover: '/covers/waiting-for-you.jpg',
+    lyricsSlug: 'waiting-for-you-mono',
   },
 
   // ==================== BÀI 6: ĐỪNG LÀM TRÁI TIM ANH ĐAU ====================
@@ -112,12 +100,9 @@ export const sampleSongs: Song[] = [
     genre: 'V-Pop',
     duration: 267,
     plays: 95000000,
-    
-    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
     audioUrl: '/music/dung-lam-trai-tim-anh-dau.mp3',
-    
-    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
     cover: '/covers/dung-lam-trai-tim-anh-dau.jpg',
+    lyricsSlug: 'dung-lam-trai-tim-anh-dau-son-tung',
   },
 
   // ==================== BÀI 7: CÔ GÁI M52 ====================
@@ -129,12 +114,9 @@ export const sampleSongs: Song[] = [
     genre: 'V-Pop',
     duration: 223,
     plays: 85000000,
-    
-    // 👇 THAY ĐỔI ĐƯỜNG DẪN FILE MP3 TẠI ĐÂY
     audioUrl: '/music/co-gai-m52.mp3',
-    
-    // 👇 THAY ĐỔI ẢNH BÌA TẠI ĐÂY
     cover: '/covers/co-gai-m52.jpg',
+    lyricsSlug: 'co-gai-m52-huyr',
   },
 
   // ============================================================================
@@ -143,15 +125,16 @@ export const sampleSongs: Song[] = [
   // Copy mẫu bên dưới và điền thông tin:
   //
   // {
-  //   id: '8',                                    // ID duy nhất
-  //   title: 'Tên Bài Hát',                       // Tên bài hát
-  //   artist: 'Tên Ca Sĩ',                        // Tên ca sĩ
-  //   album: 'Tên Album',                         // Tên album (hoặc 'Single')
-  //   genre: 'V-Pop',                             // Thể loại
-  //   duration: 240,                              // Thời lượng (giây)
-  //   plays: 1000000,                             // Lượt nghe
-  //   audioUrl: '/music/ten-bai-hat.mp3',         // Đường dẫn file MP3
-  //   cover: '/covers/ten-bai-hat.jpg',           // Đường dẫn ảnh bìa
+  //   id: '8',                                         // ID duy nhất
+  //   title: 'Tên Bài Hát',                            // Tên bài hát
+  //   artist: 'Tên Ca Sĩ',                             // Tên ca sĩ
+  //   album: 'Tên Album',                              // Tên album (hoặc 'Single')
+  //   genre: 'V-Pop',                                  // Thể loại
+  //   duration: 240,                                   // Thời lượng (giây)
+  //   plays: 1000000,                                  // Lượt nghe
+  //   audioUrl: '/music/ten-bai-hat.mp3',              // Đường dẫn file MP3
+  //   cover: '/covers/ten-bai-hat.jpg',                // Đường dẫn ảnh bìa
+  //   lyricsSlug: 'ten-bai-hat-ten-ca-si',             // Slug cho file lyrics
   // },
   // ============================================================================
 ];

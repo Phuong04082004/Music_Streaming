@@ -82,19 +82,20 @@ export const parseLrc = (lrcContent: string): ParsedLrc => {
 
 /**
  * Fetch và parse file .lrc từ URL
+ * @param lyricsSlug - Slug của file lyrics (ví dụ: tinh-yeu-mau-nang-truc-nhan)
  */
-export const fetchLyrics = async (songId: string): Promise<ParsedLrc | null> => {
+export const fetchLyrics = async (lyricsSlug: string): Promise<ParsedLrc | null> => {
   try {
-    const response = await fetch(`/lyrics/${songId}.lrc`);
+    const response = await fetch(`/lyrics/${lyricsSlug}.lrc`);
     if (!response.ok) {
-      console.warn(`Lyrics not found for song ${songId}`);
+      console.warn(`Lyrics not found: ${lyricsSlug}.lrc`);
       return null;
     }
     
     const lrcContent = await response.text();
     return parseLrc(lrcContent);
   } catch (error) {
-    console.error(`Error fetching lyrics for song ${songId}:`, error);
+    console.error(`Error fetching lyrics for ${lyricsSlug}:`, error);
     return null;
   }
 };
