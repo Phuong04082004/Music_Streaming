@@ -14,7 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      songs: {
+        Row: {
+          album: string | null
+          artist: string
+          audio_url: string
+          cover_url: string
+          created_at: string
+          duration: number
+          genre: string | null
+          id: string
+          lyrics_slug: string | null
+          plays: number | null
+          release_date: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          album?: string | null
+          artist: string
+          audio_url: string
+          cover_url: string
+          created_at?: string
+          duration?: number
+          genre?: string | null
+          id?: string
+          lyrics_slug?: string | null
+          plays?: number | null
+          release_date?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          album?: string | null
+          artist?: string
+          audio_url?: string
+          cover_url?: string
+          created_at?: string
+          duration?: number
+          genre?: string | null
+          id?: string
+          lyrics_slug?: string | null
+          plays?: number | null
+          release_date?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
