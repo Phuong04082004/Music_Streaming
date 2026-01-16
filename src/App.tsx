@@ -15,6 +15,7 @@ import Genres from "./pages/Genres";
 import Top100 from "./pages/Top100";
 import NewMusic from "./pages/NewMusic";
 import MV from "./pages/MV";
+import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -39,6 +40,7 @@ const App = () => (
               <Route path="/top100" element={<Top100 />} />
               <Route path="/new-music" element={<NewMusic />} />
               <Route path="/mv" element={<MV />} />
+              <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>
